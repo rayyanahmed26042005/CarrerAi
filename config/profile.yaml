@@ -1,0 +1,476 @@
+# CareerPilot AI — Verified Candidate Profile, 6-Track Taxonomy & Strict Allowed Platforms
+# ONLY real, verified facts belong here. Update any [CONFIRM] field with your exact details.
+
+candidate:
+  full_name: "Rayyan Mujtaba Musab"
+  github_username: "rayyanahmed26042005"
+  github_url: "https://github.com/rayyanahmed26042005"
+  email: ""           # Kept blank in git; loaded from templates/*.tex or local env
+  phone: ""           # Kept blank in git; loaded from templates/*.tex or local env
+  linkedin_url: "https://www.linkedin.com/in/rayyan-mujtaba-musab-2941833b3/"
+  location: "Hyderabad, Telangana, India"
+  graduation_year: 2027
+  experience_years: 0
+  education:
+    - institution: "Keshav Memorial Institute of Technology (KMIT), Hyderabad"
+      degree: "B.Tech in Information Technology (CGPA: 8.04)"
+      graduation_year: 2027
+      location: "Hyderabad, Telangana, India"
+    - institution: "MS Junior College, Hyderabad"
+      degree: "Intermediate (MPC), 97.3%"
+      graduation_year: 2023
+      location: "Hyderabad, Telangana, India"
+  achievements:
+    - title: "Winner, HackWave Hackathon (SNIST, Nov 2025) — won against 250+ teams with FIGMENT"
+      verified: true
+
+# Verified skills directly from EdgeProfile.tex, Ai_and_backend.tex, and GitHub repos
+verified_skills:
+  - C++
+  - Java
+  - Kotlin
+  - Python
+  - TypeScript
+  - JavaScript
+  - SQL
+  - llama.cpp
+  - llama.rn
+  - GGUF Quantization
+  - On-Device LLM
+  - On-device Inference
+  - KV-Cache Reuse
+  - KV-Cache Optimization
+  - Android NDK
+  - JNI
+  - CMake
+  - Ninja
+  - Android
+  - React Native
+  - React
+  - MiniLM
+  - LLMs
+  - Transformers
+  - NLP
+  - DistilBERT
+  - XGBoost
+  - RAG
+  - LangGraph
+  - LangChain
+  - ReAct Pattern
+  - Multi-Agent Systems
+  - FastAPI
+  - Node.js
+  - Express.js
+  - REST APIs
+  - Pydantic
+  - JWT
+  - Qdrant
+  - PostgreSQL
+  - MySQL
+  - SQLite
+  - SQLAlchemy
+  - MongoDB
+  - Redis
+  - Neo4j
+  - NetworkX
+  - Scikit-Learn
+  - Pandas
+  - NumPy
+  - Isolation Forest
+  - Random Forest
+  - TF-IDF
+  - Logistic Regression
+  - Asyncio
+  - Git
+  - Time-Series Forecasting
+
+# Verified real projects directly from EdgeProfile.tex, Ai_and_backend.tex & GitHub
+projects:
+  - slug: "hacer-rag"
+    title: "HACER-RAG"
+    repo_url: "https://github.com/rayyanahmed26042005/HACER-RAG"
+    summary: "On-device KV-cache reuse for memory-constrained mobile RAG benchmarked on a 4 GB RAM Snapdragon 4 Gen 2 Android phone (Gemma 2 2B, llama.cpp)."
+    tech_stack: [C++, llama.cpp, Android NDK, On-Device LLM, RAG, KV-Cache Reuse, SHA-256]
+    highlights:
+      - "Designed a KV-cache reuse method for memory-constrained mobile RAG using SHA-256 chunk hashing and fixed chunk ordering to recompute only changed content."
+      - "Benchmarked Gemma 2 2B over 180 runs on a 4 GB RAM Snapdragon 4 Gen 2 Android phone, cutting prefill time by 86.4% (54.9 s to 7.5 s) and speeding up total response 3.65x."
+    primary_profiles: ["edge-ai", "embedded-systems", "ai-ml", "ai-infra"]
+
+  - slug: "porting-llms-mobile"
+    title: "Porting Large Language Models to Mobile Devices"
+    repo_url: "https://github.com/rayyanahmed26042005/Offine-MobileAssistant-And-RAG"
+    summary: "Offline quantized GGUF LLMs (Q4_K_M, Q5_K_M, Q8_0) deployed on 4-6 GB RAM Android phones via llama.cpp, Android NDK, CMake, Ninja, JNI, and Kotlin."
+    tech_stack: [C++, Kotlin, Android NDK, JNI, CMake, Ninja, llama.cpp, GGUF Quantization, MiniLM, SQLite]
+    highlights:
+      - "Compiled llama.cpp into a native Android shared library with the NDK, CMake, and Ninja for fully offline on-device CPU inference."
+      - "Built a JNI bridge between the C++ runtime and Kotlin for background model loading, tokenization, prompt formatting, and sampling."
+      - "Implemented offline RAG with MiniLM embeddings and SQLite plus Kotlin native modules mapping natural language commands to Android APIs."
+    primary_profiles: ["edge-ai", "embedded-systems", "sde-fullstack"]
+
+  - slug: "figment-shield"
+    title: "FIGMENT Shield"
+    repo_url: "https://github.com/rayyanahmed26042005/FIGMENT-SHIELD"
+    summary: "Real-time multi-agent UPI fraud detection system with sub-100ms inference combining 4 AI agents, Isolation Forest, XGBoost, DistilBERT, and graph reputation."
+    tech_stack: [Python, React Native, FastAPI, MongoDB, Redis, Isolation Forest, XGBoost, DistilBERT, Neo4j]
+    highlights:
+      - "Architected real-time UPI fraud detection with sub-100ms inference screening QR scans, payment links, and transfers before authorization."
+      - "Combined 4 AI agents on 21 behavioral features (Isolation Forest, XGBoost, DistilBERT, graph reputation) issuing ALLOW / CHALLENGE / BLOCK decisions, reducing false positives by 35%."
+    primary_profiles: ["ai-ml", "backend", "ai-infra"]
+
+  - slug: "adaptive-rag"
+    title: "Adaptive RAG System"
+    repo_url: "https://github.com/rayyanahmed26042005/Adaptive-rag"
+    summary: "7-node LangGraph state machine with 3-way adaptive routing, ReAct agent, Qdrant vector index, and async FastAPI backend achieving 91.4% answer faithfulness."
+    tech_stack: [Python, FastAPI, LangGraph, Qdrant, MongoDB, Pydantic, JWT, RAG]
+    highlights:
+      - "Designed a 7-node LangGraph state machine with 3-way routing and a retrieve-grade-rewrite loop, achieving 91.4% answer faithfulness."
+      - "Integrated a ReAct agent (2-iteration cap) with Qdrant vector storage and built an async FastAPI backend with JWT auth and crash-safe Pydantic schemas."
+    primary_profiles: ["ai-ml", "backend", "ai-infra"]
+
+  - slug: "agentic-supply-chain"
+    title: "AI Powered Supply Chain Orchestration"
+    repo_url: "https://github.com/rayyanahmed26042005/AgenticSupplyChain"
+    summary: "Stateful LangGraph multi-agent workflow coordinating Demand, Inventory, Supplier, and Coordinator agents with RAG over PDF/TXT/CSV documents."
+    tech_stack: [Python, FastAPI, LangGraph, PostgreSQL, SQLAlchemy, React, TypeScript, RAG]
+    highlights:
+      - "Designed a stateful LangGraph workflow coordinating Demand, Inventory, Supplier, and Coordinator agents integrated with RAG."
+      - "Built a RAG pipeline ingesting PDF, TXT, and CSV documents to inject contract clauses, business rules, and customer feedback into agent prompts."
+    primary_profiles: ["sde-fullstack", "backend", "ai-ml"]
+
+# Expanded 6-Track Job Title Discovery Taxonomy (exact titles + synonyms)
+career_profiles:
+  - slug: "edge-ai"
+    name: "Edge AI"
+    preferred_resume_key: "EdgeProfile"
+    target_titles:
+      - "edge ai engineer"
+      - "edge ai"
+      - "on-device ai engineer"
+      - "on-device ai"
+      - "on device ai"
+      - "ai inference engineer"
+      - "embedded ai engineer"
+      - "embedded ai"
+      - "mobile ai engineer"
+      - "mobile ai"
+      - "ai runtime engineer"
+      - "llm inference engineer"
+      - "ml systems engineer"
+      - "ai performance engineer"
+      - "model deployment engineer"
+      - "android ai engineer"
+      - "deep learning runtime engineer"
+      - "edge ml"
+      - "mobile ml"
+      - "inference engineer"
+      - "quantization"
+      - "tflite"
+      - "onnx"
+      - "npu"
+      - "edge inference"
+      - "on-device llm"
+      - "tinyml"
+    core_skills: ["On-Device LLM", "llama.rn", "KV-Cache Optimization", "RAG", "Android", "Kotlin", "React Native", "Python"]
+
+  - slug: "embedded-systems"
+    name: "Embedded / Systems"
+    preferred_resume_key: "EdgeProfile"
+    target_titles:
+      - "embedded software engineer"
+      - "embedded software"
+      - "embedded systems"
+      - "embedded engineer"
+      - "embedded intern"
+      - "c/c++ software engineer"
+      - "c++ developer"
+      - "c++ engineer"
+      - "c++ intern"
+      - "systems software engineer"
+      - "systems engineer"
+      - "linux software engineer"
+      - "embedded linux"
+      - "android platform engineer"
+      - "android platform"
+      - "firmware engineer"
+      - "firmware intern"
+      - "firmware"
+      - "bsp engineer"
+      - "bsp"
+      - "device software engineer"
+      - "device driver"
+      - "kernel engineer"
+      - "interim engineering intern"
+      - "wireless embedded"
+    core_skills: ["Android", "Kotlin", "On-Device LLM", "KV-Cache Optimization", "Git", "Python"]
+
+  - slug: "ai-ml"
+    name: "AI / ML"
+    preferred_resume_key: "Ai_and_backend"
+    target_titles:
+      - "ai engineer"
+      - "ml engineer"
+      - "ai/ml"
+      - "ai / ml"
+      - "ai intern"
+      - "ml intern"
+      - "applied ai engineer"
+      - "applied ai"
+      - "applied scientist"
+      - "generative ai engineer"
+      - "generative ai"
+      - "genai"
+      - "gen ai"
+      - "llm engineer"
+      - "nlp engineer"
+      - "nlp"
+      - "deep learning engineer"
+      - "deep learning"
+      - "ai research engineer"
+      - "ai research intern"
+      - "rag engineer"
+      - "agentic ai engineer"
+      - "agentic ai"
+      - "machine learning"
+      - "artificial intelligence"
+      - "data science intern"
+      - "data scientist"
+    core_skills: ["Python", "RAG", "LangGraph", "Qdrant", "Scikit-Learn", "Pandas", "NumPy", "Multi-Agent Systems", "Isolation Forest", "Random Forest", "TF-IDF"]
+
+  - slug: "backend"
+    name: "Backend"
+    preferred_resume_key: "Ai_and_backend"
+    target_titles:
+      - "backend engineer"
+      - "back-end engineer"
+      - "backend intern"
+      - "backend developer"
+      - "python backend engineer"
+      - "python backend"
+      - "python developer"
+      - "python intern"
+      - "api engineer"
+      - "api developer"
+      - "fastapi developer"
+      - "fastapi"
+      - "platform engineer"
+      - "distributed systems engineer"
+      - "distributed systems"
+      - "cloud backend engineer"
+      - "microservices engineer"
+      - "microservices"
+      - "server-side"
+    core_skills: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Redis", "MongoDB", "Neo4j", "Asyncio", "REST APIs", "SQLite"]
+
+  - slug: "sde-fullstack"
+    name: "SDE"
+    preferred_resume_key: "Ai_and_backend"
+    target_titles:
+      - "software engineer"
+      - "software engineering"
+      - "software development engineer"
+      - "software developer"
+      - "sde intern"
+      - "sde"
+      - "graduate software engineer"
+      - "new grad software engineer"
+      - "associate software engineer"
+      - "product engineer"
+      - "full stack"
+      - "full-stack"
+      - "fullstack"
+      - "react developer"
+      - "typescript"
+      - "application developer"
+    core_skills: ["Python", "TypeScript", "JavaScript", "React", "React Native", "FastAPI", "PostgreSQL", "REST APIs", "Git"]
+
+  - slug: "ai-infra"
+    name: "AI Infrastructure"
+    preferred_resume_key: "EdgeProfile"
+    target_titles:
+      - "ml infrastructure engineer"
+      - "ml infra"
+      - "mlops engineer"
+      - "mlops"
+      - "llmops engineer"
+      - "llmops"
+      - "ai infrastructure engineer"
+      - "ai infra"
+      - "ai platform"
+      - "ml platform"
+      - "devops engineer"
+      - "devops"
+      - "cloud engineer"
+      - "platform infrastructure engineer"
+      - "site reliability engineer"
+      - "sre"
+    core_skills: ["Python", "FastAPI", "Qdrant", "Redis", "PostgreSQL", "KV-Cache Optimization", "On-Device LLM", "Asyncio", "RAG", "LangGraph"]
+
+# Special Edge AI / Mobile / Silicon Priority Targeting
+priority_companies:
+  - "NVIDIA"
+  - "Qualcomm"
+  - "Apple"
+  - "Samsung"
+  - "MediaTek"
+  - "ARM"
+  - "AMD"
+  - "Intel"
+  - "Google"
+  - "OnePlus"
+  - "OPPO"
+  - "Vivo"
+  - "Xiaomi"
+  - "Nothing"
+  - "Motorola"
+  - "Broadcom"
+  - "Texas Instruments"
+  - "NXP"
+  - "Synopsys"
+
+priority_company_bonus: 12.0
+
+# Strict CareerPilot AI Filtering Rules (Hyderabad — NO RELOCATION — or Remote)
+filters:
+  no_relocation: true
+  allowed_locations:
+    - "hyderabad"
+    - "telangana"
+    - "secunderabad"
+    - "hitec city"
+    - "hitech city"
+    - "gachibowli"
+    - "madhapur"
+    - "kondapur"
+    - "banjara hills"
+    - "jubilee hills"
+    - "remote"
+    - "work from home"
+    - "wfh"
+    - "anywhere"
+    - "worldwide"
+    - "global"
+  excluded_cities_no_relocation:
+    - "bengaluru"
+    - "bangalore"
+    - "pune"
+    - "mumbai"
+    - "chennai"
+    - "gurgaon"
+    - "gurugram"
+    - "noida"
+    - "delhi"
+    - "kolkata"
+    - "ahmedabad"
+    - "vadodara"
+    - "surat"
+    - "coimbatore"
+    - "kochi"
+    - "jaipur"
+    - "indore"
+    - "nagpur"
+    - "ranchi"
+    - "thiruvananthapuram"
+    - "trivandrum"
+  excluded_remote_regions:
+    - "us only"
+    - "usa only"
+    - "us-remote"
+    - "remote - us"
+    - "remote (us"
+    - "united states only"
+    - "uk only"
+    - "uk-remote"
+    - "eu only"
+    - "eu-remote"
+    - "europe only"
+    - "canada only"
+    - "canada-remote"
+    - "latam only"
+    - "latam-remote"
+    - "americas only"
+    - "emea-remote"
+    - "germany only"
+    - "france only"
+    - "australia only"
+    - "must be located in the us"
+    - "must reside in the us"
+    - "us citizens only"
+  min_salary_lpa: 6.0
+  keep_undisclosed_salary: true
+  keep_stipends: true
+  allowed_levels:
+    - "intern"
+    - "internship"
+    - "interim"
+    - "fresher"
+    - "2027"
+    - "2026-2028"
+    - "0 year"
+    - "0-1"
+    - "0–1"
+    - "0-2"
+    - "entry level"
+    - "entry-level"
+    - "graduate"
+    - "new grad"
+    - "trainee"
+    - "apprentice"
+    - "co-op"
+    - "junior"
+    - "associate"
+    - "campus"
+  exclude_senior_keywords:
+    - "senior"
+    - "sr."
+    - "staff "
+    - "principal"
+    - "director"
+    - "vp "
+    - "head of"
+    - "manager"
+    - "architect"
+    - "lead "
+    - "team lead"
+    - "phd only"
+    - "phd intern"
+  max_experience_years_required: 1
+  tailor_min_score: 55.0
+
+# ONLY ALLOWED PLATFORMS — ALL OTHER PLATFORMS (Remotive, Greenhouse, Lever, Arbeitnow) REMOVED
+sources:
+  allowed_platforms:
+    - "naukri"
+    - "indeed"
+    - "internshala"
+    - "linkedin"
+    - "wellfound"
+    - "glassdoor"
+    - "angel.co"
+    - "idealist"
+  # Disabled by explicit user request:
+  remotive_enabled: false
+  greenhouse_enabled: false
+  lever_enabled: false
+  arbeitnow_enabled: false
+  # Automatic web search fallback when priority companies (NVIDIA, Qualcomm, Apple, Samsung...)
+  # have zero posts found on Naukri/LinkedIn Gmail alerts
+  web_search_fallback_enabled: true
+  web_search_priority_limit: 8
+  web_search_max_results_per_query: 5
+
+storage:
+  bucket: "careerpilot-resumes"
+  originals_prefix: "originals"
+  tailored_prefix: "tailored"
+
+sheets:
+  tabs:
+    - "DiscoveredJobs"
+    - "Applications"
+    - "CareerProfiles"
+    - "ResumeVersions"
+    - "Recruiters"
+
+telegram:
+  bot_handle: "@ByteGobot"
+  max_jobs_in_digest: 12

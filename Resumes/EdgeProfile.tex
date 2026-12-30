@@ -1,0 +1,104 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}{\scshape\large}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{4pt}{3pt}
+
+\setlist[itemize]{noitemsep,topsep=1pt,parsep=0pt,leftmargin=1.2em}
+
+% Single-column headings without tables (parser friendly)
+\newcommand{\entry}[2]{\textbf{#1} $|$ #2\par}
+\newcommand{\project}[3]{\textbf{#1} $|$ \emph{\small #2} $|$ {\small #3}\par}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge\bfseries Rayyan Mujtaba Musab}\\[3pt]
+    \small Hyderabad, India $|$ +91-6304879545 $|$
+    \href{mailto:ahmedrayyan728@gmail.com}{ahmedrayyan728@gmail.com}\\
+    \href{https://www.linkedin.com/in/rayyan-mujtaba-musab-2941833b3/}{linkedin.com/in/rayyan-mujtaba-musab-2941833b3} $|$
+    \href{https://github.com/rayyanahmed26042005}{github.com/rayyanahmed26042005}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{Summary}
+\small
+Information Technology undergraduate (2027) focused on edge AI: on-device LLM inference, mobile RAG and memory-constrained optimization. Built offline LLM software on Android with C++ (llama.cpp), JNI and Kotlin.
+
+%-----------EDUCATION-----------
+\section{Education}
+\entry{Keshav Memorial Institute of Technology (KMIT), Hyderabad}{2023 -- 2027}
+B.Tech in Information Technology, CGPA: 8.04\par
+\entry{MS Junior College, Hyderabad}{Intermediate (MPC), 97.3\% $|$ 2021 -- 2023}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+\textbf{Languages:} C++, Java, Kotlin, Python, JavaScript, SQL\par
+\textbf{Edge AI \& Mobile:} llama.cpp, GGUF Quantization, On-device Inference, KV-Cache Reuse, Android NDK, JNI, CMake\par
+\textbf{AI / ML:} LLMs, Transformers, NLP, RAG Pipelines, LangGraph, LangChain\par
+\textbf{Backend \& Databases:} FastAPI, Node.js, REST APIs, SQLite, MySQL, MongoDB, Redis, Qdrant\par
+\textbf{Core CS:} Data Structures \& Algorithms, OOP, Operating Systems, Computer Networks, DBMS\par
+
+%-----------RESEARCH-----------
+\section{Research Experience}
+\project{HACER-RAG}{On-Device KV-Cache Reuse for Mobile RAG}{Nov 2026}
+\begin{itemize}
+    \item Designed a KV-cache reuse method for memory-constrained mobile RAG, speeding up offline document queries while preventing outdated answers.
+    \item Applied SHA-256 chunk hashing and fixed chunk ordering to recompute only changed content instead of the whole prompt.
+    \item Benchmarked Gemma 2 2B over 180 runs on a 4 GB RAM \textbf{Snapdragon 4 Gen 2} Android phone, cutting prefill time by \textbf{86.4\%} (54.9 s to 7.5 s) and speeding up total response \textbf{3.65x}.
+\end{itemize}
+
+%-----------PROJECTS-----------
+\section{Projects}
+\project{Porting Large Language Models to Mobile Devices}{C++, Kotlin, Android NDK, llama.cpp}{Feb 2025 -- Aug 2025}
+\begin{itemize}
+    \item Deployed quantized GGUF LLMs (Q4\_K\_M, Q5\_K\_M, Q8\_0) on \textbf{4--6 GB RAM Android phones}, running fully offline.
+    \item Compiled llama.cpp into a native Android shared library with the NDK, CMake and Ninja, enabling on-device CPU inference.
+    \item Built a JNI bridge between the C++ runtime and Kotlin for model loading, tokenization, prompt formatting and sampling on a background thread, keeping the UI responsive.
+    \item Implemented an offline RAG pipeline using MiniLM embeddings and SQLite, enabling retrieval over local documents.
+    \item Created Kotlin native modules mapping natural language commands to Android APIs, to launch apps, set alarms, call and add events.
+\end{itemize}
+\vspace{2pt}
+\project{FIGMENT Shield}{React Native, FastAPI, MongoDB, Redis}{Aug 2026}
+\begin{itemize}
+    \item Architected a real-time UPI fraud detection system with \textbf{sub-100ms inference}, screening QR scans, payment links and transfers before authorization.
+    \item Combined 4 AI agents, Isolation Forest, XGBoost, DistilBERT and graph-based reputation on 21 behavioral features to issue allow/challenge/block decisions, \textbf{reducing false positives by 35\%}.
+\end{itemize}
+\vspace{2pt}
+\project{Adaptive RAG System}{Python, FastAPI, LangGraph, Qdrant}{Mar 2026 -- Apr 2026}
+\begin{itemize}
+    \item Designed a 7-node LangGraph state machine with 3-way routing and a retrieve--grade--rewrite loop, achieving \textbf{91.4\% answer faithfulness}.
+    \item Integrated a ReAct agent (2-iteration cap) with a Qdrant vector index, enabling multi-hop reasoning over uploaded PDFs.
+    \item Built an async FastAPI backend with MongoDB Atlas, JWT authentication and 3 Pydantic schemas with crash-safe fallbacks for LLM outputs.
+\end{itemize}
+
+%-----------ACHIEVEMENTS-----------
+\section{Achievements}
+\entry{Winner, HackWave Hackathon (SNIST)}{Nov 2025}
+Won against 250+ teams with FIGMENT, a multi-model ML system for real-time UPI fraud analysis.\par
+
+\end{document}
