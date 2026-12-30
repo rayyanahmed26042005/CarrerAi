@@ -92,27 +92,48 @@ def filter_job(job: dict[str, Any], cfg: dict[str, Any]) -> tuple[bool, str, flo
         if yrs > max_req and not any(k in title_l for k in ("intern", "2027", "fresher", "interim")):
             return False, f"Requires {yrs}+ years experience (exceeds fresher/0-1 yr filter)", None
 
-    # 4. Strict NO-RELOCATION location check: Hyderabad/Telangana OR Remote only
+    # 4. Location check:
+    #    - General companies/startups: strictly Hyderabad/Telangana OR Remote (no relocation)
+    #    - Big MNCs / priority companies: anywhere in India allowed (India only; no foreign onsite)
     is_gmail_alert = source.startswith("Gmail Alert")
     is_web_fallback = source.startswith("Web Search Fallback")
+    is_mnc = is_priority_company(job, cfg)
     has_hyd = any(k in loc_l for k in ("hyderabad", "telangana", "secunderabad", "hitec city", "hitech city", "gachibowli", "madhapur", "kondapur"))
     has_remote = any(k in loc_l for k in ("remote", "work from home", "wfh", "anywhere", "worldwide", "global"))
+    india_markers = (
+        "india", "hyderabad", "telangana", "bengaluru", "bangalore", "pune", "chennai",
+        "mumbai", "noida", "gurugram", "gurgaon", "delhi", "kolkata", "ahmedabad",
+        "kochi", "coimbatore", "thiruvananthapuram", "jaipur", "indore",
+    )
+    has_india = any(k in f"{loc_l} {url.lower()} {title_l} {desc_l[:600]}" for k in india_markers)
+    foreign_markers = (
+        "/shanghai/", "/beijing/", "/tokyo/", "/london/", "/munich/", "/cambridge/",
+        "/santa clara/", "/san jose/", "/austin/", "/seattle/", "/taiwan/", "/hsinchu/",
+        "united states", "usa only", "us only", "uk only", "germany", "berlin", "france",
+        "singapore", "japan", "china", "canada", "australia",
+    )
+    has_foreign = any(m in f"{url.lower()} {loc_l} {title_l}" for m in foreign_markers)
 
-    if is_web_fallback:
-        text_all = f"{url.lower()} {title_l} {desc_l[:600]}"
-        foreign_markers = ("/shanghai/", "/beijing/", "/tokyo/", "/london/", "/munich/", "/cambridge/", "/santa clara/", "/san jose/", "/austin/", "/seattle/", "/taiwan/", "/hsinchu/")
-        if any(m in text_all for m in foreign_markers):
-            return False, "Foreign city detected in web-search fallback URL/snippet (no relocation)", None
-        if not ("hyderabad" in text_all or "telangana" in text_all or "remote" in text_all):
-            return False, "Web-search fallback hit does not confirm Hyderabad or Remote", None
+    if is_mnc:
+        if has_foreign and not has_india:
+            return False, f"Foreign MNC role outside India ('{job.get('location')}')", None
+        if not (has_india or has_remote):
+            return False, f"MNC role does not confirm India or Remote ('{job.get('location')}')", None
+    else:
+        if is_web_fallback:
+            text_all = f"{url.lower()} {title_l} {desc_l[:600]}"
+            if any(m in text_all for m in foreign_markers):
+                return False, "Foreign city detected in web-search fallback URL/snippet (no relocation)", None
+            if not ("hyderabad" in text_all or "telangana" in text_all or "remote" in text_all):
+                return False, "Web-search fallback hit does not confirm Hyderabad or Remote", None
 
-    if not (is_gmail_alert or is_web_fallback or has_hyd or has_remote):
-        return False, f"Location '{job.get('location')}' requires relocation (not Hyderabad/Remote)", None
+        if not (is_gmail_alert or is_web_fallback or has_hyd or has_remote):
+            return False, f"Location '{job.get('location')}' requires relocation (not Hyderabad/Remote)", None
 
-    if fcfg.get("no_relocation", True) and not has_hyd and not has_remote:
-        for other_city in fcfg.get("excluded_cities_no_relocation", []):
-            if other_city in loc_l:
-                return False, f"Requires relocation to '{other_city.title()}' (no relocation policy)", None
+        if fcfg.get("no_relocation", True) and not has_hyd and not has_remote:
+            for other_city in fcfg.get("excluded_cities_no_relocation", []):
+                if other_city in loc_l:
+                    return False, f"Requires relocation to '{other_city.title()}' (no relocation policy)", None
 
     for excl in fcfg.get("excluded_remote_regions", []):
         if excl in loc_l or excl in desc_l[:800]:
