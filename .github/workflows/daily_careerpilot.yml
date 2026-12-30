@@ -1,10 +1,9 @@
 name: CareerPilot AI — Daily 8 PM IST Pipeline
 
 on:
-  schedule:
-    # 14:30 UTC = 20:00 IST (8:00 PM India Standard Time) every day
-    - cron: "30 14 * * *"
-  workflow_dispatch: {} # Allows one-click manual test run from GitHub Actions tab
+  # Schedule disabled to avoid duplicate 8:00 PM IST runs with careerpilot.yml (src.pipeline).
+  # Trigger manually anytime from GitHub Actions tab.
+  workflow_dispatch: {}
 
 permissions:
   contents: read

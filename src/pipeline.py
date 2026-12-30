@@ -127,7 +127,9 @@ def run_pipeline(dry_run: bool = False, report_xlsx: str | None = None, skip_gma
     store = SupabaseStore(env, bucket=cfg["storage"]["bucket"])
 
     for orig_name in ("EdgeProfile.tex", "Ai_and_backend.tex"):
-        local_orig = ROOT_DIR / "templates" / orig_name
+        local_orig = ROOT_DIR / "Resumes" / orig_name
+        if not local_orig.exists():
+            local_orig = ROOT_DIR / "templates" / orig_name
         if local_orig.exists():
             remote = f"{cfg['storage']['originals_prefix']}/{orig_name}"
             uploaded = None if dry_run else store.upload_private_file(local_orig, remote, "application/x-tex")

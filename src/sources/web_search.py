@@ -29,7 +29,8 @@ OFFICIAL_CAREERS_URLS = {
     "ARM": "https://careers.arm.com/",
     "AMD": "https://careers.amd.com/",
     "Intel": "https://jobs.intel.com/",
-    "Google": "https://www.google.com/about/careers/applications/jobs/results/?location=Hyderabad",
+    "Google": "https://www.google.com/about/careers/applications/jobs/results/?location=India",
+    "Microsoft": "https://jobs.careers.microsoft.com/global/en/search?lc=India",
 }
 
 
@@ -88,7 +89,7 @@ def search_web_for_company(company: str, max_results: int = 5) -> list[dict[str,
     serp_key = os.getenv("SERPAPI_KEY", "").strip()
     query = (
         f'"{company}" ("intern" OR "2027" OR "fresher" OR "new grad") '
-        f'"Hyderabad" ("AI" OR "Edge" OR "Embedded" OR "Firmware" OR "Software" OR "C++")'
+        f'("India" OR "Hyderabad" OR "Bengaluru") ("AI" OR "Edge" OR "Embedded" OR "Firmware" OR "Software" OR "C++")'
     )
     raw_results: list[dict[str, str]] = []
     provider = ""
